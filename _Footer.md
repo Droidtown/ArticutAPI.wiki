@@ -1,0 +1,2 @@
+**Droidtown Linguistic Tech.**  
+[Document](https://api.droidtown.co/document/#Articu) | [Blog](https://blog.droidtown.co) | [Twitter @DroidtownLing](https://twitter.com/DroidtownLing) | [Facebook @Articut](https://www.facebook.com/Articut/) | [Website](https://api.droidtown.co)
