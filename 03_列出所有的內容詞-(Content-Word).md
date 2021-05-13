@@ -3,14 +3,24 @@
 ### 輸入要分析的句子字串「你計劃過地球人類補完計劃"
 
 ```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+articut = Articut(username, apikey)
+
 inputSTR = "你計劃過地球人類補完計劃"
-result = articut.parse(inputSTR, level="lv1")
+resultDICT = articut.parse(inputSTR)
 pprint(result["result_pos"])
 ```
-### 列出所有的 content word.
+### 列出所有的 content word
 
 ```python
-contentWordLIST = articut.getContentWordLIST(result)
+contentWordLIST = articut.getContentWordLIST(resultDICT)
 pprint(contentWordLIST)
 ```
 
+### 輸出結果如下
+```python
+[[(41, 43, '計劃'), (88, 90, '人類'), (111, 112, '補'), (138, 140, '計劃')]]
+```
