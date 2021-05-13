@@ -7,7 +7,7 @@ inputSTR = "你計劃過地球人類補完計劃"
 result = articut.parse(inputSTR, level="lv1")
 pprint(result["result_pos"])
 ```
-###列出所有的 content word.
+### 列出所有的 content word.
 
 ```python
 contentWordLIST = articut.getContentWordLIST(result)
