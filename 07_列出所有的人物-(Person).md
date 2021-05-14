@@ -40,3 +40,6 @@ pprint(personLIST)
 ```
 
 這麼一來，在結果裡就不會出現代名詞的 `(16, 17, '馬')` 和 `(112, 113, '他')` 了
+
+輸出結果和原入的句子之間的索引對應關係如下：  
+![](https://www.droidtown.co/static/public_img/personIndex.png)
