@@ -25,9 +25,9 @@ pprint(personLIST)
 [[(15, 18, '謝長廷'), (177, 180, '馬英九')], [], [(16, 17, '馬'), (112, 113, '他')], []]
 ```
 
-**.getPersonLIST()** 預設會把代名詞一起計入，所以在前述的操作中，`(16, 17, '馬')` 和 `(112, 113, '他')` 這兩個代名詞會被擷取出來。如果不需要擷取代名詞的話，可以在使用 **.getPersonLIST()** 時把代名詞的擷取功能關閉。
+**.getPersonLIST()** 預設會把代名詞一起計入，所以在前述的操作中，`(16, 17, '馬')` 和 `(112, 113, '他')` 這兩個代名詞會被擷取出來。如果不需要擷取代名詞的話，可以在使用 **.getPersonLIST()** 時把，加入 `includePronounBOOL=False` 的參數，把代名詞的擷取功能關閉。
 
-### 列出所有指涉人物的詞彙，不包括代名詞
+### 列出所有指涉人物的詞彙，但不包括代名詞
 
 ```python
 personLIST = articut.getPersonLIST(resultDICT,  includePronounBOOL=False)
