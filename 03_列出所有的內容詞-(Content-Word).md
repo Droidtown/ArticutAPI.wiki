@@ -11,7 +11,7 @@ articut = Articut(username, apikey)
 
 inputSTR = "你計劃過地球人類補完計劃"
 resultDICT = articut.parse(inputSTR)
-pprint(result["result_pos"])
+pprint(resultDICT["result_pos"])
 ```
 ### 列出所有的 content word
 
