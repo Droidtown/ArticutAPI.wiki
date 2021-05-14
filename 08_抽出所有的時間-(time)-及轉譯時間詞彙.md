@@ -56,8 +56,8 @@ apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 ap
 articut = Articut(username, apikey)
 
 inputSTR = "昨天半夜傳訊息給媒體，說今天早上十點會安排巴士。"
-resultDICT = articut.parse(inputSTR, level="lv3")  # 不同於原本預設的 lv2 設定。在這裡調整 level 參數，使用 lv3 的話，resultDICT 的內容就會變得不一樣。
-pprint(resultDICT["time"])                         # 我們直接取出 resultDICT 的 ["time"] 的內容
+resultDICT = articut.parse(inputSTR, level="lv3")  # 不同於原本預設的 lv2 設定。在這裡調整 level 參數，使用 lv3 的話，
+pprint(resultDICT["time"])                         # resultDICT 的內容就會變得不一樣。直接印出 resultDICT["time"] 的內容
 ```
 
 # 轉譯結果如下：
