@@ -1,6 +1,6 @@
 名詞 (Noun/Entity) 是指語言中描述物品的詞彙。在絕大多數的 NLP 任務中，動詞和名詞兩者就可扮演相當有效的文本特徵詞。
 
-### 輸入要分析的句子字串「你計劃過地球人類補完計劃"
+### 輸入要分析的句子字串 "你計劃過地球人類補完計劃"
 
 ```python
 from ArticutAPI import Articut
@@ -11,7 +11,7 @@ articut = Articut(username, apikey)
 
 inputSTR = "你計劃過地球人類補完計劃"
 resultDICT = articut.parse(inputSTR)
-pprint(result["result_pos"])
+pprint(resultDICT["result_pos"])
 ```
 ### 列出所有的 noun word
 
