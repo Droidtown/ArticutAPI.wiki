@@ -60,7 +60,7 @@ resultDICT = articut.parse(inputSTR, level="lv3")  # 不同於原本預設的 lv
 pprint(resultDICT["time"])                         # resultDICT 的內容就會變得不一樣。直接印出 resultDICT["time"] 的內容
 ```
 
-# 轉譯結果如下：
+### 轉譯結果如下：
 ```python
 [[{'absolute': False,
    'datetime': '2021-05-13 22:00:00',   #注意！Articut lv3 的時間計算，會依「當下時間」做為預設參考值。
