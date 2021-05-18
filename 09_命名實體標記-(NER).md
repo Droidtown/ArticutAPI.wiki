@@ -2,7 +2,7 @@
 
 微軟亞洲研究院 (Microsoft Research Lab Asia, MSRA) 提出有 26 種命名實體標記 (Named Entity Recognition, NER) 和 Articut 的對比如下：
 
-說明      |MARA NER       | Articut NER                                                       | 說明
+說明      |MSRA NER       | Articut NER                                                       | 說明
 :---------|:--------------|:------------------------------------------------------------------|:----------
 年紀      | AGE           | <ENTITY_num>六</ENTITY_num><ENTITY_noun>歲</ENTITY_noun>          |一個 num 再加一個 ENTITY
 量測值    | MEASURE       | <ENTITY_measurement>300坪</ENTITY_measurement>                    |在 measurement 裡的都是測量值
