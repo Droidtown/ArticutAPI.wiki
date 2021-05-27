@@ -4,7 +4,7 @@
 
 說明      |MSRA NER       | Articut NER                                                       | 說明
 :---------|:--------------|:------------------------------------------------------------------|:----------
-年紀      | AGE           | <ENTITY_num>六</ENTITY_num><ENTITY_noun>歲</ENTITY_noun>          |一個 num 再加一個 ENTITY
+年紀      | AGE           | <ENTITY_num>六</ENTITY_num><ENTITY_noun>歲</ENTITY_noun>          |一個 num 再加一個 ENTITY 歲
 量測值    | MEASURE       | <ENTITY_measurement>300坪</ENTITY_measurement>                    |在 measurement 裡的都是測量值
 角度      | ANGLE         | <ENTITY_measurement>60度</ENTITY_measurement>                     |在 measurement 裡有「度」
 容量      | CAPACTITY     | <ENTITY_measurement>20公升</ENTITY_measurement>                   |在 measurement 裡有「公升」或其它容量單位
