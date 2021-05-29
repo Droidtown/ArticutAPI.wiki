@@ -15,20 +15,20 @@
 ![](https://www.droidtown.co/static/public_img/ArticutEXL/InitScriptLab03.png)
 
 2. 在 Script Lab 中加入 ArticutEXL 的功能 (本項操作只需做一次)
-  - 依序點擊 [Script Lab] -> [Code] -> [Import] 分類
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL01.png)
+  - 依序點擊 [Script Lab] -> [Code] -> [Import] 分類  
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL01.png)
   - 接著在瀏覽器裡輸入 [https://bitly.com/ArticutEXL](https://bitly.com/ArticutEXL) 打開 ArticutEXL 的 Gist URL. 
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL02.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL02.png)
   - 找到網址列的 Gist URL
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL03.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL03.png)
   - 複製網址列的 Gist URL
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL04.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL04.png)
   - 回到 Excel 的介面中，點擊 Script Lab 上排最右方的 [Import]，將剛才複製的 URL 貼入下方的輸入欄，接著點擊最下面的 [Import] 鈕。
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL05.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL05.png)
   - 若跳出詢問您是否要「信任 (Trust)」這個程式的來源，請點擊 [Trust]
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL06.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL06.png)
   - 最後，依序點擊 [Run] -> [Run in this pane] 的按鈕，就全部完裝完成了。
-![](https://www.droidtown.co/static/public_img/ArticutEXL/InitArticutEXL07.png)
+![](https://www.droidtown.co/static/public_img/ArticutEXL/InstallArticutEXL07.png)
 
 ## 階段二：操作說明
 1. 開啟一個新的 Excel 檔案
