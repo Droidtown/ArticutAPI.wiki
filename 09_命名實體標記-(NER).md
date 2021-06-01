@@ -26,7 +26,7 @@
 序數      | ORDINAL       | `Articut.NER.getOrdinal(resultDICT)`      |在 DetPhrase 中有「第」
 金額      | MONEY         | `Articut.NER.getMoney(resultDICT)`        |在 currency 裡的都是金額
 人        | PERSON        | `Articut.NER.getPerson(resultDICT)`       |在 person 裡的即為人名
-組織      | ORGANIZATION  | <UserDefined>美國在台協會</UserDefined>   |透過外部字典處理
+組織      | ORGANIZATION  | \<UserDefined>美國在台協會\</UserDefined>   |透過外部字典處理
 電話      | PHONE         | <無>                                      |各地區格式不同，建議利用 regex 處理
 郵遞區號  | POSTALCODE    | <無>                                      |各地區格式不同，建議字典處理
 網址      | WWW           | `Articut.NER.getWWW(resultDICT)`          |在 KNOWLEDGE_url 中的即為網址
