@@ -33,10 +33,10 @@
 
 除了上述的 26 種外，Articut 另外還有幾種是 MSRA 沒有的：
 
-說明      | Articut NER                                               | 說明
-:---------|:----------------------------------------------------------|:----------
-化學      | <KNOWLEDGE_chemical>氯化鉀</KNOWLEDGE_chemical>           |在 KNOWLEDGE_chemical 裡的即為化學物質
-景點      | <KNOWLEDGE_place>原野牧場</KNOWLEDGE_place>               |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
-WikiData  | <KNOWLEDGE_wikiData>條紋小頭擬步行蟲</KNOWLEDGE_wikiData> |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
-代名詞    | <ENTITY_pronoun>他</ENTITY_pronoun>                       |在 pronoun 中的即為代名詞
-顏色      | <MODIFIER_color>紫紅色</MODIFIER_color>                   |在 color 中的即為顏色 
+說明      | Articut NER Functions                                             | 說明
+:---------|:-------------------------------------------------------------|:----------
+化學      | `Articut.getChemicalLIST(resultDICT)`                        |在 KNOWLEDGE_chemical 裡的即為化學物質
+景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
+WikiData  | `Articut.getWikiDataLIST(resultDICT)`                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
+代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)` |在 pronoun 中的即為代名詞
+顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
