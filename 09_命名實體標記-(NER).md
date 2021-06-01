@@ -2,34 +2,34 @@
 
 微軟亞洲研究院 (Microsoft Research Lab Asia, MSRA) 提出有 26 種命名實體標記 (Named Entity Recognition, NER) 和 Articut 的對比如下：
 
-說明      |MSRA NER       | Articut NER                                                       | 說明
-:---------|:--------------|:------------------------------------------------------------------|:----------
-年紀      | AGE           | <ENTITY_num>六</ENTITY_num><ENTITY_noun>歲</ENTITY_noun>          |一個 num 再加一個 ENTITY 歲
-量測值    | MEASURE       | <ENTITY_measurement>300坪</ENTITY_measurement>                    |在 measurement 裡的都是測量值
-角度      | ANGLE         | <ENTITY_measurement>60度</ENTITY_measurement>                     |在 measurement 裡有「度」
-容量      | CAPACTITY     | <ENTITY_measurement>20公升</ENTITY_measurement>                   |在 measurement 裡有「公升」或其它容量單位
-分數      | FRACTION      | <ENTITY_measurement>九又三分之二</ENTITY_measurement>             |在 measurement 裡有「分之」
-頻率      | FREQUENCY     | <ENTITY_measurement>8赫茲</ENTITY_measurement>                    |在 measurement 裡有「赫茲」這類頻率單位
-長度      | LENGTH        | <ENTITY_measurement>30公分</ENTITY_measurement>                   |在 measurement 裡有「公分」這類長度單位
-百分比    | PERCENT       | <ENTITY_measurement>百分之二</ENTITY_measurement>                 |在 measurement 中有「百分之」
-比例      | RATE          | <ENTITY_measurement>5倍</ENTITY_measurement>                      |在 measurement 中有「倍」
-速度      | SPEED         | <ENTITY_measurement>3馬赫</ENTITY_measurement>                    |在 measurement 中有速度單位，或是 measurement 後跟著時間
-溫度      | TEMPERATURE   | <ENTITY_measurement>85℃</ENTITY_measurement>                     |在 measurement 中有溫度單位
-重量      | WEIGHT        | <ENTITY_measurement>140KG</ENTITY_measurement>                    |在 measurement 中有重量單位
-地點      | LOCATION      | \<LOCATION>臺灣<\/LOCATION>                                       |在 LOCATION 裡的即為地點
-地區      | AREA          | <ENTITY_noun>馬路</ENTITY_noun><RANGE_locality>旁</RANGE_locality>|一個 ENTITY 後有 RANGE_locality 表示前面的 ENTITY 空間的上下左右內外附近
-日期      | DATE          | <TIME_month>四月</TIME_month><TIME_day>七日</TIME_day>            |一個 month 再加一個 day
-時間      | TIME          | <TIME_decade/year/season/month/week/day/justTime/holiday>         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
-時長      | DURATION      | <TIME_justtime>20分鐘</TIME_justtime>                             |可能為 justtime/day/week/month/season/year/decade，視時間長度而定
-整數      | INTEGER       | <ENTITY_num>9'487 萬</ENTITY_num>                                 |在 num 裡，可兼容小數點、計位點和中文/阿拉伯數字夾雜及空格
-小數      | DECIMAL       | <ENTITY_num>3.14</ENTITY_num>                                     |內含小數點的 num
-序數      | ORDINAL       | <ENTITY_DetPhrase>第四百名</ENTITY_DetPhrase>                     |在 DetPhrase 中有「第」
-金額      | MONEY         | <KNOWLEDGE_currency>2千元</KNOWLEDGE_currency>                    |在 currency 裡的都是金額
-人        | PERSON        | <ENTITY_person>吳啟剛</ENTITY_person>                             |在 person 裡的即為人名
-組織      | ORGANIZATION  | <UserDefined>美國在台協會</UserDefined>                           |透過外部字典處理
-電話      | PHONE         | <無>                                                              |各地區格式不同，建議利用 regex 處理
-郵遞區號  | POSTALCODE    | <無>                                                              |各地區格式不同，建議字典處理
-網址      | WWW           | <KNOWLEDGE_url>https://github.com/Droidtown</KNOWLEDGE_url>       |在 KNOWLEDGE_url 中的即為網址
+說明      |MSRA NER       | Articut NER Functions                     | 說明
+:---------|:--------------|:------------------------------------------|:------------------------------
+年紀      | AGE           | `Articut.NER.getAge(resultDICT)`          |一個 num 再加一個 ENTITY 歲
+量測值    | MEASURE       | `Articut.NER.getMeasure(resultDICT)`      |在 measurement 裡的都是測量值
+角度      | ANGLE         | `Articut.NER.getAngle(resultDICT)`        |在 measurement 裡有「度」
+容量      | CAPACTITY     | `Articut.NER.getCapacity(resultDICT)`     |在 measurement 裡有「公升」或其它容量單位
+分數      | FRACTION      | `Articut.NER.getFraction(resultDICT)`     |在 measurement 裡有「分之」
+頻率      | FREQUENCY     | `Articut.NER.getFrequency(resultDICT)`    |在 measurement 裡有「赫茲」這類頻率單位
+長度      | LENGTH        | `Articut.NER.getLength(resultDICT)`       |在 measurement 裡有「公分」這類長度單位
+百分比    | PERCENT       | `Articut.NER.getPercent(resultDICT)`      |在 measurement 中有「百分之」
+比例      | RATE          | `Articut.NER.getRate(resultDICT)`         |在 measurement 中有「倍」
+速度      | SPEED         | `Articut.NER.getSpeed(resultDICT)`        |在 measurement 中有速度單位，或是 measurement 後跟著時間
+溫度      | TEMPERATURE   | `Articut.NER.getTemperature(resultDICT)`  |在 measurement 中有溫度單位
+重量      | WEIGHT        | `Articut.NER.getWeight(resultDICT)`       |在 measurement 中有重量單位
+地點      | LOCATION      | `Articut.NER.getLocation(resultDICT)`     |在 LOCATION 裡的即為地點
+地區      | AREA          | `Articut.NER.getArea(resultDICT)`         |一個 ENTITY 後有 RANGE_locality 表示前面的 ENTITY 空間的上下左右內外附近
+日期      | DATE          | `Articut.NER.getDate(resultDICT)`         |一個 month 再加一個 day
+時間      | TIME          | `Articut.NER.getTime(resultDICT)`         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
+時長      | DURATION      | `Articut.NER.getDuration(resultDICT)`     |可能為 justtime/day/week/month/season/year/decade，視時間長度而定
+整數      | INTEGER       | `Articut.NER.getInteger(resultDICT)`      |在 num 裡，可兼容小數點、計位點和中文/阿拉伯數字夾雜及空格
+小數      | DECIMAL       | `Articut.NER.getDecimal(resultDICT)`      |內含小數點的 num
+序數      | ORDINAL       | `Articut.NER.getOrdinal(resultDICT)`      |在 DetPhrase 中有「第」
+金額      | MONEY         | `Articut.NER.getMoney(resultDICT)`        |在 currency 裡的都是金額
+人        | PERSON        | `Articut.NER.getPerson(resultDICT)`       |在 person 裡的即為人名
+組織      | ORGANIZATION  | <UserDefined>美國在台協會</UserDefined>   |透過外部字典處理
+電話      | PHONE         | <無>                                      |各地區格式不同，建議利用 regex 處理
+郵遞區號  | POSTALCODE    | <無>                                      |各地區格式不同，建議字典處理
+網址      | WWW           | `Articut.NER.getWWW(resultDICT)`          |在 KNOWLEDGE_url 中的即為網址
 
 除了上述的 26 種外，Articut 另外還有幾種是 MSRA 沒有的：
 
