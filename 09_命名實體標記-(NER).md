@@ -35,6 +35,7 @@
 
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
+臺灣地址  | `Articut.getAddTWLIST(resultDICT)`                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`                        |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
