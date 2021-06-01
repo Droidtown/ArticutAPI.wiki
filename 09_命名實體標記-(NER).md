@@ -42,4 +42,4 @@
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
 代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)` |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
-問題      | `Articut.getQuestionLIST(resultDICT)'                        |取出句型為疑問的句子。
+問題      | `Articut.getQuestionLIST(resultDICT)'                        |取出句子含有疑問成份的句子。
