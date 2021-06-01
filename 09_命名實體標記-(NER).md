@@ -35,6 +35,7 @@
 
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
+食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`        |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
 臺灣地址  | `Articut.getAddTWLIST(resultDICT)`                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`                        |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
