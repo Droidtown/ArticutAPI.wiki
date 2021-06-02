@@ -40,7 +40,7 @@
 化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%8C%96%E5%AD%B8%E7%89%A9%E8%B3%AA)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-opendata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%99%AF%E9%BB%9E%E5%9C%B0%E5%90%8D)                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wikidata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%A2%9D%E7%9B%AE)                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
-代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](%E5%8F%96%E5%BE%97%E4%BB%A3%E5%90%8D%E8%A9%9E) |在 pronoun 中的即為代名詞
+代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#%E5%8F%96%E5%BE%97%E4%BB%A3%E5%90%8D%E8%A9%9E) |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
 問題      | `Articut.getQuestionLIST(resultDICT)`                        |取出句子含有疑問成份的句子。
 
