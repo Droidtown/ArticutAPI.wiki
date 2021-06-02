@@ -41,8 +41,8 @@
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-opendata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%99%AF%E9%BB%9E%E5%9C%B0%E5%90%8D)                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wikidata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%A2%9D%E7%9B%AE)                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
 代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#%E5%8F%96%E5%BE%97%E4%BB%A3%E5%90%8D%E8%A9%9E) |在 pronoun 中的即為代名詞
-顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
-問題      | `Articut.getQuestionLIST(resultDICT)`                        |取出句子含有疑問成份的句子。
+顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E9%A1%8F%E8%89%B2)                           |在 color 中的即為顏色 
+問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%95%8F%E5%8F%A5)                        |取出句子含有疑問成份的句子。
 
 
 ### 操作示範
@@ -156,19 +156,4 @@ resultDICT = articut.parse(inputSTR, level="lv1")
 
 colorLIST = articut.getColorLIST(resultDICT)
 pprint(colorLIST)
-```
-
-#### 取得問句
-```python
-from ArticutAPI import Articut
-from pprint import pprint
-username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
-apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
-
-articut = Articut(username, apikey)
-inputSTR = "天這麼黑，他為什麼不來接我，他有想過我的感受嗎"   
-resultDICT = articut.parse(inputSTR, level="lv2")
-
-questionLIST = articut.getQuestionLIST(resultDICT)
-pprint(questionLIST)
 ```
