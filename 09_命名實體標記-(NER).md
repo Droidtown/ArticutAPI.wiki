@@ -76,3 +76,19 @@ addLIST = articut.getAddTWLIST(resultDICT)
 pprint(addLIST)
 ```
 若需要更詳細的「縣市、鄉鎮、里鄰…」等分析，請參考 localRE 工具[[連結]](https://github.com/Droidtown/ArticutAPI/wiki/02.3-%E5%B7%A5%E5%85%B7%E5%8C%85%EF%BC%9ALocalRE-%E4%B8%AD%E6%96%87%E5%9C%B0%E5%9D%80%E8%B3%87%E8%A8%8A%E6%93%B7%E5%8F%96%E5%B7%A5%E5%85%B7)
+
+#### 取得化學物質
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "麵餅添加物包含味精（穀氨酸鈉）、碳酸鉀、碳酸鈉、三聚磷酸鈉、六偏磷酸鈉、焦磷酸鈉、黃原膠、薑黃素、梔子黃、核黃素，共10種。"   
+resultDICT = articut.parse(inputSTR)
+
+chemicalLIST = articut.getChemicalLIST(resultDICT)
+pprint(chemicalLIST)
+```
+
