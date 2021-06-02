@@ -40,7 +40,7 @@
 化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%8C%96%E5%AD%B8%E7%89%A9%E8%B3%AA)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-opendata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%99%AF%E9%BB%9E%E5%9C%B0%E5%90%8D)                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wikidata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%A2%9D%E7%9B%AE)                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
-代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)` |在 pronoun 中的即為代名詞
+代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](%E5%8F%96%E5%BE%97%E4%BB%A3%E5%90%8D%E8%A9%9E) |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
 問題      | `Articut.getQuestionLIST(resultDICT)`                        |取出句子含有疑問成份的句子。
 
@@ -124,4 +124,19 @@ resultDICT = articut.parse(inputSTR, wikiDataBOOL=True)
 
 wikiDataLIST = articut.getWikiDataLIST(resultDICT)
 pprint(wikiDataLIST)
+```
+
+#### 取得代名詞
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "你看他一個人先走了，都沒等我們"   
+resultDICT = articut.parse(inputSTR)
+
+pronounDataLIST = articut.getPersonLIST(resultDICT, includePronounBOOL=True)
+pprint(pronounDataLIST)
 ```
