@@ -35,11 +35,44 @@
 
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
-食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`        |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
-臺灣地址  | `Articut.getAddTWLIST(resultDICT)`                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
+食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#%E5%8F%96%E5%BE%97%E9%A3%9F%E7%89%A9%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8)        |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
+臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%9C%B0%E5%9D%80%E5%88%97%E8%A1%A8)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`                        |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
 代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)` |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
 問題      | `Articut.getQuestionLIST(resultDICT)'                        |取出句子含有疑問成份的句子。
+
+
+### 操作示範
+#### 取得食物名稱列表
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "《小糧倉》菜單販售品項十分多元，雞白湯拉麵、咖哩飯、鐵板漢堡排定食等"
+resultDICT = articut.parse(inputSTR)
+
+foodLIST = articut.NET.getFood(resultDICT)
+pprint(foodLIST)
+```
+
+#### 取得地址列表
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "勝王》於2018年底獨立出來，最初開在中山北路上，長安西路、長安東路、華陰街中間後來搬家至現今的新地址：台北市中山區林森北路306號，不遠處的《烹星》同為老闆老葛的拉麵品牌"     
+resultDICT = articut.parse(inputSTR)
+
+addLIST = articut.getAddTWLIST(resultDICT)
+pprint(addLIST)
+```
+若需要更詳細的「縣市、鄉鎮、里鄰…」等分析，請參考 localRE 工具[[連結]](https://github.com/Droidtown/ArticutAPI/wiki/02.3-%E5%B7%A5%E5%85%B7%E5%8C%85%EF%BC%9ALocalRE-%E4%B8%AD%E6%96%87%E5%9C%B0%E5%9D%80%E8%B3%87%E8%A8%8A%E6%93%B7%E5%8F%96%E5%B7%A5%E5%85%B7)
