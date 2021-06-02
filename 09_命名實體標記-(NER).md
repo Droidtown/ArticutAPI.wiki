@@ -38,7 +38,7 @@
 食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#%E5%8F%96%E5%BE%97%E9%A3%9F%E7%89%A9%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8)        |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
 臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%9C%B0%E5%9D%80%E5%88%97%E8%A1%A8)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%8C%96%E5%AD%B8%E7%89%A9%E8%B3%AA)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
-景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
+景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-opendata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%99%AF%E9%BB%9E%E5%9C%B0%E5%90%8D)                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
 WikiData  | `Articut.getWikiDataLIST(resultDICT)`                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
 代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)` |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`                           |在 color 中的即為顏色 
@@ -92,3 +92,19 @@ chemicalLIST = articut.getChemicalLIST(resultDICT)
 pprint(chemicalLIST)
 ```
 
+#### 取得 OpenData 中收錄的景點地名
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "下午去參觀巧克力工廠"   
+
+#注意！要把 openDataPlaceAccessBOOL=False 的預設值改為 True
+resultDICT = articut.parse(inputSTR, openDataPlaceAccessBOOL=True)
+
+placeLIST = articut.getOpenDataPlaceLIST(resultDICT)
+pprint(placeLIST)
+```
