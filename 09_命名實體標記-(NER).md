@@ -4,19 +4,19 @@
 
 說明      |MSRA NER       | Articut NER Functions                     | 說明
 :---------|:--------------|:------------------------------------------|:------------------------------
-年紀      | AGE           | `Articut.NER.getAge(resultDICT)`          |一個 num 再加一個 ENTITY 歲
-量測值    | MEASURE       | `Articut.NER.getMeasure(resultDICT)`      |在 measurement 裡的都是測量值
-角度      | ANGLE         | `Articut.NER.getAngle(resultDICT)`        |在 measurement 裡有「度」
-容量      | CAPACTITY     | `Articut.NER.getCapacity(resultDICT)`     |在 measurement 裡有「公升」或其它容量單位
-分數      | FRACTION      | `Articut.NER.getFraction(resultDICT)`     |在 measurement 裡有「分之」
-頻率      | FREQUENCY     | `Articut.NER.getFrequency(resultDICT)`    |在 measurement 裡有「赫茲」這類頻率單位
-長度      | LENGTH        | `Articut.NER.getLength(resultDICT)`       |在 measurement 裡有「公分」這類長度單位
-百分比    | PERCENT       | `Articut.NER.getPercent(resultDICT)`      |在 measurement 中有「百分之」
-比例      | RATE          | `Articut.NER.getRate(resultDICT)`         |在 measurement 中有「倍」
-速度      | SPEED         | `Articut.NER.getSpeed(resultDICT)`        |在 measurement 中有速度單位，或是 measurement 後跟著時間
-溫度      | TEMPERATURE   | `Articut.NER.getTemperature(resultDICT)`  |在 measurement 中有溫度單位
-重量      | WEIGHT        | `Articut.NER.getWeight(resultDICT)`       |在 measurement 中有重量單位
-地點      | LOCATION      | `Articut.NER.getLocation(resultDICT)`     |在 LOCATION 裡的即為地點
+年紀      | AGE           | `Articut.NER.getAge(resultDICT)`[[jump]](#取得年紀)          |一個 num 再加一個 ENTITY 歲
+量測值    | MEASURE       | `Articut.NER.getMeasure(resultDICT)`[[jump]](#取得量測值)      |在 measurement 裡的都是測量值
+角度      | ANGLE         | `Articut.NER.getAngle(resultDICT)`[[jump]](#取得角度)        |在 measurement 裡有「度」
+容量      | CAPACTITY     | `Articut.NER.getCapacity(resultDICT)`[[jump]](#取得容量)     |在 measurement 裡有「公升」或其它容量單位
+分數      | FRACTION      | `Articut.NER.getFraction(resultDICT)`[[jump]](#取得分數)     |在 measurement 裡有「分之」
+頻率      | FREQUENCY     | `Articut.NER.getFrequency(resultDICT)`[[jump]](#取得頻率)    |在 measurement 裡有「赫茲」這類頻率單位
+長度      | LENGTH        | `Articut.NER.getLength(resultDICT)`[[jump]](#取得長度)       |在 measurement 裡有「公分」這類長度單位
+百分比    | PERCENT       | `Articut.NER.getPercent(resultDICT)`[[jump]](#取得百分比)    |在 measurement 中有「百分之」
+比例      | RATE          | `Articut.NER.getRate(resultDICT)`[[jump]](#取得比例)         |在 measurement 中有「倍」
+速度      | SPEED         | `Articut.NER.getSpeed(resultDICT)`[[jump]](#取得速度)        |在 measurement 中有速度單位，或是 measurement 後跟著時間
+溫度      | TEMPERATURE   | `Articut.NER.getTemperature(resultDICT)`[[jump]](#取得溫度)  |在 measurement 中有溫度單位
+重量      | WEIGHT        | `Articut.NER.getWeight(resultDICT)`[[jump]](#取得重量)       |在 measurement 中有重量單位
+地點      | LOCATION      | `Articut.NER.getLocation(resultDICT)`[[jump]](#取得地點)     |在 LOCATION 裡的即為地點
 地區      | AREA          | `Articut.NER.getArea(resultDICT)`[[jump]](#取得地區)         |一個 ENTITY 後有 RANGE_locality 表示前面的 ENTITY 空間的上下左右內外附近
 日期      | DATE          | `Articut.NER.getDate(resultDICT)`[[jump]](#取得日期)         |一個 month 再加一個 day
 時間      | TIME          | `Articut.NER.getTime(resultDICT)`[[jump]](#取得時間)         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
@@ -47,6 +47,91 @@ WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得 WikiData 中�
 
 # 操作示範
 ## Articut 相容 MSRA 的 NER 功能
+
+#### 取得比例
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "一隻貓每天大概有三分之二到4/5都在睡覺"
+resultDICT = articut.parse(inputSTR)
+
+rateLIST = articut.NER.getRate(resultDICT)
+pprint(rateLIST)
+```
+
+#### 取得速度
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "颱風彩雲以每小時20公里速度向北進行，近中心最大風速每秒18公尺，瞬間最大陣風每秒25公尺。"
+resultDICT = articut.parse(inputSTR)
+
+speedLIST = articut.NER.getSpeed(resultDICT)
+pprint(speedLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+#### 取得溫度
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "高燒至39℃以上，甚至燒到四十度以上，需立即處理"
+resultDICT = articut.parse(inputSTR)
+
+temperatureLIST = articut.NER.getTemperature(resultDICT)
+pprint(temperatureLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+#### 取得重量
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "桃園河川魚隻大量死亡舖滿河面，一周清出30噸"
+resultDICT = articut.parse(inputSTR)
+
+weightLIST = articut.NER.getWeight(resultDICT)
+pprint(weightLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
 #### 取得地點
 ```python
 from ArticutAPI import Articut
