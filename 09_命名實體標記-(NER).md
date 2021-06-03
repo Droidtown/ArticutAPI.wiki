@@ -38,8 +38,8 @@
 食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#取得食物名稱列表)    |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
 臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#取得地址列表)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#取得化學物質)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
-景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#取得 OpenData 中收錄的景點地名) |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
-WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得 WikiData 中收錄的條目)          |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
+景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#取得_OpenData_中收錄的景點地名) |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
+WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得_WikiData_中收錄的條目)          |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
 代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#取得代名詞)   |在 pronoun 中的即為代名詞
 顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#取得顏色)                               |在 color 中的即為顏色 
 問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#取得問句)                            |取出句子含有疑問成份的句子。
@@ -47,6 +47,150 @@ WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得 WikiData 中�
 
 # 操作示範
 ## Articut 相容 MSRA 的 NER 功能
+#### 取得年紀
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "今年十歲的彼德有一個八歲的弟弟和一個十四歲的姐姐" 
+resultDICT = articut.parse(inputSTR)
+
+ageLIST = articut.NER.getAge(resultDICT)
+pprint(ageLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+```
+
+#### 取得量測值
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "在10立方公尺的箱子裡裝滿3公分長的鉛筆怎麼秤起來只有594.87公克？" 
+resultDICT = articut.parse(inputSTR)
+
+measureLIST = articut.NER.getMeasure(resultDICT)
+pprint(measureLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+#### 取得角度
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "cos45° 和 tan60度哪一個大？" 
+resultDICT = articut.parse(inputSTR)
+
+capacityLIST = articut.NER.getCapacity(resultDICT)
+pprint(capacityLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+#### 取得容量
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "容量1公升的牛奶紙盒裡只能裝 995.5毫升的水" 
+resultDICT = articut.parse(inputSTR)
+
+angleLIST = articut.NER.getAngle(resultDICT)
+pprint(angleLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+#### 取得分數
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "成年的貓一天有三分之二的時間在睡覺，小貓睡覺的時間更高達5/6" 
+#注意！因 [數字/數字] 可能代表的意義過於分歧 (e.g., 分數、日期…等) 故 NER.getFraction() 工具不予處理。但可自行藉由前處理將「5/6」取代為「六分之五」來處理。
+resultDICT = articut.parse(inputSTR)
+
+fractionLIST = articut.NER.getFraction(resultDICT)
+pprint(fractionLIST)
+```
+
+#### 取得頻率
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "調頻廣播電台頻道為100至108兆赫，每三年一次重審執照" 
+#注意！同義句亦可為「每三年重審一次執照」，但因動詞「重審」夾在「每三年」和「一次」之間，為免影響字串索引值，故此處未加以處理。
+resultDICT = articut.parse(inputSTR)
+
+frequencyLIST = articut.NER.getFrequency(resultDICT)
+pprint(frequencyLIST)
+```
+
+#### 取得長度
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "標準中式餐桌多為4.2尺、4.5尺、5尺三種規格最常見；6人餐桌，長x寬約140公分x80公分"
+resultDICT = articut.parse(inputSTR)
+
+lengthLIST = articut.NER.getLength(resultDICT)
+pprint(lengthLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+
+#此外，也可利用 Articut 的 "lv3" 功能取出單位的部份
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["unit"])
+```
+
+
 #### 取得百分比
 ```python
 from ArticutAPI import Articut
@@ -384,7 +528,7 @@ chemicalLIST = articut.getChemicalLIST(resultDICT)
 pprint(chemicalLIST)
 ```
 
-#### 取得 OpenData 中收錄的景點地名
+#### 取得_OpenData_中收錄的景點地名
 ```python
 from ArticutAPI import Articut
 from pprint import pprint
@@ -401,7 +545,7 @@ placeLIST = articut.getOpenDataPlaceLIST(resultDICT)
 pprint(placeLIST)
 ```
 
-#### 取得 WikiData 中收錄的條目
+#### 取得_WikiData_中收錄的條目
 ```python
 from ArticutAPI import Articut
 from pprint import pprint
