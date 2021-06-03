@@ -20,16 +20,16 @@
 地區      | AREA          | `Articut.NER.getArea(resultDICT)`         |一個 ENTITY 後有 RANGE_locality 表示前面的 ENTITY 空間的上下左右內外附近
 日期      | DATE          | `Articut.NER.getDate(resultDICT)`         |一個 month 再加一個 day
 時間      | TIME          | `Articut.NER.getTime(resultDICT)`         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
-時長      | DURATION      | `Articut.NER.getDuration(resultDICT)`     |可能為 justtime/day/week/month/season/year/decade，視時間長度而定
-整數      | INTEGER       | `Articut.NER.getInteger(resultDICT)`      |在 num 裡，可兼容小數點、計位點和中文/阿拉伯數字夾雜及空格
-小數      | DECIMAL       | `Articut.NER.getDecimal(resultDICT)`      |內含小數點的 num
-序數      | ORDINAL       | `Articut.NER.getOrdinal(resultDICT)`      |在 DetPhrase 中有「第」
-金額      | MONEY         | `Articut.NER.getMoney(resultDICT)`        |在 currency 裡的都是金額
-人        | PERSON        | `Articut.NER.getPerson(resultDICT)`       |在 person 裡的即為人名
+時長      | DURATION      | `Articut.NER.getDuration(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%99%82%E6%AE%B5)     |可能為 justtime/day/week/month/season/year/decade，視時間長度而定
+整數      | INTEGER       | `Articut.NER.getInteger(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%95%B4%E6%95%B8)      |在 num 裡，可兼容小數點、計位點和中文/阿拉伯數字夾雜及空格
+小數      | DECIMAL       | `Articut.NER.getDecimal(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%B0%8F%E6%95%B8)      |內含小數點的 num
+序數      | ORDINAL       | `Articut.NER.getOrdinal(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%BA%8F%E6%95%B8)      |在 DetPhrase 中有「第」
+金額      | MONEY         | `Articut.NER.getMoney(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E9%87%91%E9%A1%8D)        |在 currency 裡的都是金額
+人        | PERSON        | `Articut.NER.getPerson(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E4%BA%BA%E5%90%8D)       |在 person 裡的即為人名
 組織      | ORGANIZATION  | \<UserDefined>美國在台協會\</UserDefined>   |透過外部字典處理
 電話      | PHONE         | <無>                                      |各地區格式不同，建議利用 regex 處理
 郵遞區號  | POSTALCODE    | <無>                                      |各地區格式不同，建議字典處理
-網址      | WWW           | `Articut.NER.getWWW(resultDICT)`          |在 KNOWLEDGE_url 中的即為網址
+網址      | WWW           | `Articut.NER.getWWW(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%90%84%E7%A8%AE%E7%B6%B2%E8%B7%AF%E9%80%A3%E7%B5%90%E5%88%97%E8%A1%A8)          |在 KNOWLEDGE_url 中的即為網址
 
 除了上述的 26 種外，Articut 另外還有幾種是 MSRA 沒有的：
 
@@ -45,7 +45,133 @@ WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wi
 問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%95%8F%E5%8F%A5)                        |取出句子含有疑問成份的句子。
 
 
-### 操作示範
+# 操作示範
+## Articut 相容 MSRA 的 NER 功能
+
+
+#### 取得時段
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "上星期我們約好了，這件事情今天下午六點到八點要討論"
+resultDICT = articut.parse(inputSTR)
+
+durationLIST = articut.NER.getDuration(resultDICT)
+pprint(durationLIST)
+
+#若要轉換所有時間字串成為更好處理的機讀格式 (e.g., datetime 格式)，可利用 Articut 的 "lv3" 功能
+resultDICT = articut.parse(inputSTR, level="lv3") 
+pprint(resultDICT["time"]
+```
+
+#### 取得整數
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "他們兄弟共三個人，其中兩人是雙胞胎，都是十歲"
+resultDICT = articut.parse(inputSTR)
+
+#注意「三個人」的「三」並不是獨立的整數，它是量/分類詞系統「三個」的一部份。
+integerLIST = articut.NER.getInteger(resultDICT)
+pprint(integerLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+```
+
+#### 取得小數
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "如果你需要買美元美金，在臺灣郵政購買(匯率:28.23)會比較便宜。"   
+resultDICT = articut.parse(inputSTR)
+
+decimalLIST = articut.NER.getDecimal(resultDICT)
+pprint(decimalLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+```
+
+#### 取得序數
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "第一名和第二名之間的差距實在是太大了"   
+resultDICT = articut.parse(inputSTR)
+
+ordinalLIST = articut.NER.getOrdinal(resultDICT)
+pprint(ordinalLIST)
+```
+
+#### 取得金額
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "並自104 年度起分年核編計畫經費，總經費 6,500 萬3 千元"   
+resultDICT = articut.parse(inputSTR)
+
+moneyLIST = articut.NER.getMoney(resultDICT)
+pprint(moneyLIST)
+
+#若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
+resultDICT = articut.parse(inputSTR, level="lv3")
+pprint(resultDICT["number"])
+```
+
+#### 取得人名
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "陳時中親探視遭砍護理師。蔡英文表示「攻擊醫護一定嚴辦」"   
+resultDICT = articut.parse(inputSTR)
+
+personLIST = articut.NER.getPerson(resultDICT, includePronounBOOL=False)
+pprint(personLIST)
+```
+
+#### 取得各種網路連結列表
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "延伸閱讀:日本。愛上近江牛https://freshweekly.tw/?pn=vw&id=8rz2cm81o670" 
+resultDICT = articut.parse(inputSTR)
+
+linkLIST = articut.NER.getWWW(resultDICT)
+pprint(linkLIST)
+```
+
+## Articut 特有 NER 功能
 #### 取得食物名稱列表
 ```python
 from ArticutAPI import Articut
@@ -57,7 +183,7 @@ articut = Articut(username, apikey)
 inputSTR = "《小糧倉》菜單販售品項十分多元，雞白湯拉麵、咖哩飯、鐵板漢堡排定食等"
 resultDICT = articut.parse(inputSTR)
 
-foodLIST = articut.NET.getFood(resultDICT)
+foodLIST = articut.NER.getFood(resultDICT)
 pprint(foodLIST)
 ```
 
