@@ -35,14 +35,14 @@
 
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
-食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#%E5%8F%96%E5%BE%97%E9%A3%9F%E7%89%A9%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8)        |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
-臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%9C%B0%E5%9D%80%E5%88%97%E8%A1%A8)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
-化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%8C%96%E5%AD%B8%E7%89%A9%E8%B3%AA)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
-景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-opendata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%99%AF%E9%BB%9E%E5%9C%B0%E5%90%8D)                   |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
-WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wikidata-%E4%B8%AD%E6%94%B6%E9%8C%84%E7%9A%84%E6%A2%9D%E7%9B%AE)                        |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
-代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#%E5%8F%96%E5%BE%97%E4%BB%A3%E5%90%8D%E8%A9%9E) |在 pronoun 中的即為代名詞
-顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E9%A1%8F%E8%89%B2)                           |在 color 中的即為顏色 
-問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%95%8F%E5%8F%A5)                        |取出句子含有疑問成份的句子。
+食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#取得食物名稱列表)    |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
+臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#取得地址列表)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
+化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#取得化學物質)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
+景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#取得 OpenData 中收錄的景點地名) |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
+WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得 WikiData 中收錄的條目)          |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
+代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#取得代名詞)   |在 pronoun 中的即為代名詞
+顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#取得顏色)                               |在 color 中的即為顏色 
+問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#取得問句)                            |取出句子含有疑問成份的句子。
 
 
 # 操作示範
@@ -262,7 +262,7 @@ username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email
 apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
 
 articut = Articut(username, apikey)
-inputSTR = "勝王》於2018年底獨立出來，最初開在中山北路上，長安西路、長安東路、華陰街中間後來搬家至現今的新地址：台北市中山區林森北路306號，不遠處的《烹星》同為老闆老葛的拉麵品牌"     
+inputSTR = "《勝王》於2018年底獨立出來，最初開在中山北路上，長安西路、長安東路、華陰街中間後來搬家至現今的新地址：台北市中山區林森北路306號，不遠處的《烹星》同為老闆老葛的拉麵品牌"     
 resultDICT = articut.parse(inputSTR)
 
 addLIST = articut.getAddTWLIST(resultDICT)
