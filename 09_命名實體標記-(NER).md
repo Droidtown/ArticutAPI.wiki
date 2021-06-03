@@ -19,7 +19,7 @@
 地點      | LOCATION      | `Articut.NER.getLocation(resultDICT)`     |在 LOCATION 裡的即為地點
 地區      | AREA          | `Articut.NER.getArea(resultDICT)`         |一個 ENTITY 後有 RANGE_locality 表示前面的 ENTITY 空間的上下左右內外附近
 日期      | DATE          | `Articut.NER.getDate(resultDICT)`         |一個 month 再加一個 day
-時間      | TIME          | `Articut.NER.getTime(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%99%82%E6%AE%B5)         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
+時間      | TIME          | `Articut.NER.getTime(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%99%82%E9%96%93)         |在 TIME_ 的分類下有超過年的時間/年/季/月/週/日/短於一日的時間/假日。
 時長      | DURATION      | `Articut.NER.getDuration(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%99%82%E6%AE%B5)     |可能為 justtime/day/week/month/season/year/decade，視時間長度而定
 整數      | INTEGER       | `Articut.NER.getInteger(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E6%95%B4%E6%95%B8)      |在 num 裡，可兼容小數點、計位點和中文/阿拉伯數字夾雜及空格
 小數      | DECIMAL       | `Articut.NER.getDecimal(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97%E5%B0%8F%E6%95%B8)      |內含小數點的 num
@@ -47,7 +47,7 @@ WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#%E5%8F%96%E5%BE%97-wi
 
 # 操作示範
 ## Articut 相容 MSRA 的 NER 功能
-#### 取得時段
+#### 取得時間
 ```python
 from ArticutAPI import Articut
 from pprint import pprint
