@@ -47,6 +47,20 @@ WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得 WikiData 中�
 
 # 操作示範
 ## Articut 相容 MSRA 的 NER 功能
+#### 取得百分比
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "上述提到的歐美人血栓發生率為千分之一，亞洲人應該更低"
+resultDICT = articut.parse(inputSTR)
+
+percentLIST = articut.NER.getPercent(resultDICT)
+pprint(percentLIST)
+```
 
 #### 取得比例
 ```python
@@ -56,7 +70,7 @@ username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email
 apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
 
 articut = Articut(username, apikey)
-inputSTR = "一隻貓每天大概有三分之二到4/5都在睡覺"
+inputSTR = "雙方比數為40比8，相差五倍"
 resultDICT = articut.parse(inputSTR)
 
 rateLIST = articut.NER.getRate(resultDICT)
