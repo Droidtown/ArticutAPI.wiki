@@ -100,8 +100,8 @@ articut = Articut(username, apikey)
 inputSTR = "cos45° 和 tan60度哪一個大？" 
 resultDICT = articut.parse(inputSTR)
 
-capacityLIST = articut.NER.getCapacity(resultDICT)
-pprint(capacityLIST)
+angleLIST = articut.NER.getAngle(resultDICT)
+pprint(angleLIST)
 
 #若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
 resultDICT = articut.parse(inputSTR, level="lv3")
@@ -123,8 +123,8 @@ articut = Articut(username, apikey)
 inputSTR = "容量1公升的牛奶紙盒裡只能裝 995.5毫升的水" 
 resultDICT = articut.parse(inputSTR)
 
-angleLIST = articut.NER.getAngle(resultDICT)
-pprint(angleLIST)
+capacityLIST = articut.NER.getCapacity(resultDICT)
+pprint(capacityLIST)
 
 #若要取得所有的數字部份，並轉為數值資料型，可利用 Articut 的 "lv3" 功能：
 resultDICT = articut.parse(inputSTR, level="lv3")
