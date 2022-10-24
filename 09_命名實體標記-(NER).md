@@ -36,13 +36,14 @@
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
 食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#取得食物名稱列表)    |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
+Emoji      | `Articut.NER.getEmoji(resultDICT)`[[jump]](#取得 Emoji 符號)                     |在 oov 中的即為 Emoji 的符號
 臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#取得地址列表)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
-化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#取得化學物質)                        |在 KNOWLEDGE_chemical 裡的即為化學物質
+化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#取得化學物質)                       |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#取得_OpenData_中收錄的景點地名) |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
-WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得_WikiData_中收錄的條目)          |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
-代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#取得代名詞)   |在 pronoun 中的即為代名詞
-顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#取得顏色)                               |在 color 中的即為顏色 
-問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#取得問句)                            |取出句子含有疑問成份的句子。
+WikiData  | `Articut.getWikiDataLIST(resultDICT)`[[jump]](#取得_WikiData_中收錄的條目)         |在 KNOWLEDGE_wikiData 裡的即為收錄於 WikiData 中的條目。特別適用於文本中有許多昆蟲生物名稱時使用。
+代名詞    | `Articut.getPersonLIST(resultDICT, includePronounBOOL=True)`[[jump]](#取得代名詞)  |在 pronoun 中的即為代名詞
+顏色      | `Articut.getColorLIST(resultDICT)`[[jump]](#取得顏色)                              |在 color 中的即為顏色 
+問題      | `Articut.getQuestionLIST(resultDICT)`[[jump]](#取得問句)                           |取出句子含有疑問成份的句子。
 
 
 # 操作示範
@@ -491,6 +492,21 @@ apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 ap
 
 articut = Articut(username, apikey)
 inputSTR = "《小糧倉》菜單販售品項十分多元，雞白湯拉麵、咖哩飯、鐵板漢堡排定食等"
+resultDICT = articut.parse(inputSTR)
+
+foodLIST = articut.NER.getFood(resultDICT)
+pprint(foodLIST)
+```
+
+#### 取得 Emoji 符號
+```python
+from ArticutAPI import Articut
+from pprint import pprint
+username = "" #這裡填入您在 https://api.droidtown.co 使用的帳號 email。若使用空字串，則預設使用每小時 2000 字的公用額度。
+apikey   = "" #這裡填入您在 https://api.droidtown.co 登入後取得的 api Key。若使用空字串，則預設使用每小時 2000 字的公用額度。
+
+articut = Articut(username, apikey)
+inputSTR = "很有風味的香港茶餐廳👍，超級推😊"
 resultDICT = articut.parse(inputSTR)
 
 foodLIST = articut.NER.getFood(resultDICT)
