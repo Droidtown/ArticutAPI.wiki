@@ -498,7 +498,7 @@ foodLIST = articut.NER.getFood(resultDICT)
 pprint(foodLIST)
 ```
 
-#### 取得 Emoji 符號
+#### 取得_Emoji_符號
 ```python
 from ArticutAPI import Articut
 from pprint import pprint
