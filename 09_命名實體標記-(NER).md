@@ -509,7 +509,7 @@ articut = Articut(username, apikey)
 inputSTR = "很有風味的香港茶餐廳👍，超級推😊"
 resultDICT = articut.parse(inputSTR)
 
-foodLIST = articut.NER.getFood(resultDICT)
+foodLIST = articut.NER.getEmoji(resultDICT)
 pprint(foodLIST)
 ```
 
