@@ -36,7 +36,7 @@
 說明      | Articut NER Functions                                             | 說明
 :---------|:-------------------------------------------------------------|:----------
 食物      | `Articut.NER.getFood(resultDICT, withLocation=False)`[[jump]](#取得食物名稱列表)    |取得文本中的食物名稱，若 withLocation 為 True，則連食物前的地方特色詞一起取得。
-Emoji      | `Articut.NER.getEmoji(resultDICT)`[[jump]](#取得 Emoji 符號)                     |在 oov 中的即為 Emoji 的符號
+Emoji      | `Articut.NER.getEmoji(resultDICT)`[[jump]](#取得_Emoji_符號)                     |在 oov 中的即為 Emoji 的符號
 臺灣地址  | `Articut.getAddTWLIST(resultDICT)`[[jump]](#取得地址列表)                           |在 KNOWLEDGE_addTW 裡的即為台灣地址字串  
 化學      | `Articut.getChemicalLIST(resultDICT)`[[jump]](#取得化學物質)                       |在 KNOWLEDGE_chemical 裡的即為化學物質
 景點      | `Articut.getOpenDataPlaceLIST(resultDICT)`[[jump]](#取得_OpenData_中收錄的景點地名) |在 KNOWLEDGE_place 裡的即為政府開放資料中的景點
